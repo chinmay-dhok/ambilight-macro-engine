@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">Ambilight Macro Engine</string>
+
+    <!-- Header -->
+    <string name="app_title">Ambilight Engine</string>
+    <string name="app_subtitle">Google Home TV Edition • Smart Ambient Lighting</string>
+
+    <!-- Engine Status -->
+    <string name="status_standby">STANDBY</string>
+    <string name="status_live_sync">LIVE SYNC</string>
+    <string name="status_drm">DRM DETECTED</string>
+    <string name="status_pastel">PASTEL MODE</string>
+
+    <!-- Action Buttons -->
+    <string name="btn_start_ambilight">▶  Start Ambilight</string>
+    <string name="btn_stop_ambilight">⏹  Stop Ambilight</string>
+    <string name="btn_test_all_lights">⚡  Test All Lights</string>
+    <string name="btn_ping_cloud">☁  Ping Cloud Run</string>
+    <string name="btn_view_logs">View Logs</string>
+    <string name="btn_hide_logs">Hide Logs</string>
+
+    <!-- Section Titles -->
+    <string name="section_synced_lights">SYNCED LIGHTS (4 ZONES)</string>
+    <string name="section_ambient_blend">LIVE ROOM AMBIENT BLEND</string>
+    <string name="section_scene_modes">SCENE MODES</string>
+    <string name="section_capture_status">CAPTURE STATUS</string>
+
+    <!-- Device Cards -->
+    <string name="device_balcony">Balcony Light</string>
+    <string name="device_balcony_zone">Left Zone • 192.168.1.101</string>
+    <string name="device_bedroom">Bedroom Spot</string>
+    <string name="device_bedroom_zone">Right Zone • 192.168.1.102</string>
+    <string name="device_desk_lamp">Desk Lamp</string>
+    <string name="device_desk_lamp_zone">Bottom Zone • 192.168.1.103</string>
+    <string name="device_wipro">Wipro Tubelight</string>
+    <string name="device_wipro_zone">Macro Avg • Cloud Run</string>
+
+    <!-- Scene Modes -->
+    <string name="scene_full_sync">Full Sync</string>
+    <string name="scene_movie">Movie</string>
+    <string name="scene_gaming">Gaming</string>
+    <string name="scene_relax">Relax</string>
+
+    <!-- Capture Status -->
+    <string name="capture_active">📺 Screen Capture: Active</string>
+    <string name="capture_drm_detected">🔒 DRM Content — Pastel Fallback Active</string>
+    <string name="capture_dark_scene">🌙 Dark Scene Detected</string>
+    <string name="capture_idle">⏸ Engine Idle</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_ready">System Ready. Select \'Start Ambilight\' to begin screen synchronization.</string>
+    <string name="log_initialized">[System] Initialized</string>
+
+    <!-- Performance Mode -->
+    <string name="perf_balanced">Balanced (8 FPS)</string>
+    <string name="perf_high">High Perf (4 FPS)</string>
+</resources>

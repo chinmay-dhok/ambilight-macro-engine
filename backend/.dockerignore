@@ -1,0 +1,7 @@
+android/
+.vscode/
+*.md
+__pycache__/
+.pytest_cache/
+deploy/
+.git/
