@@ -7,7 +7,7 @@ def test_rgb_to_tuya_hex():
     assert rgb_to_tuya_hex(0, 255, 0) == "007803e803e8"
     assert rgb_to_tuya_hex(0, 0, 255) == "00f003e803e8"
     assert rgb_to_tuya_hex(255, 255, 255) == "0000000003e8"
-    assert rgb_to_tuya_hex(0, 0, 0) == "000000000000"
+    assert rgb_to_tuya_hex(0, 0, 0) == "0000000000fa"  # 25% brightness floor (color_utils.py:15)
     
     # Approximate test for intermediate color, may have slight rounding differences
     # (128, 64, 32) -> H=20, S=750, V=502 (501.96...) -> '001402ee01f6' based on exact math
