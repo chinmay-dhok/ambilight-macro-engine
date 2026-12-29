@@ -25,8 +25,17 @@ import kotlin.math.abs
  *   - Connection pool tuning for Android TV's limited socket budget
  */
 object CloudRunDispatcher {
-    private const val BASE_URL = "https://your-ambient-macro-engine.a.run.app"
-    private const val SYNC_URL = "$BASE_URL/scene/sync"
+    private val BASE_URL = BuildConfig.AMBIENT_BASE_URL.trimEnd('/')
+    private val SYNC_URL = "$BASE_URL/scene/sync"
+    private val API_TOKEN = BuildConfig.AMBIENT_API_TOKEN
+
+    private fun buildSyncRequest(body: okhttp3.RequestBody): Request {
+        val builder = Request.Builder().url(SYNC_URL).post(body)
+        if (API_TOKEN.isNotBlank()) {
+            builder.header("X-Ambilight-Token", API_TOKEN)
+        }
+        return builder.build()
+    }
 
     // Tuned for Android TV: small connection pool, short keep-alive
     private val client = OkHttpClient.Builder()
@@ -55,10 +64,7 @@ object CloudRunDispatcher {
         try {
             val jsonPayload = """{"r":255,"g":180,"b":80}"""
             val body = jsonPayload.toRequestBody(JSON)
-            val request = Request.Builder()
-                .url(SYNC_URL)
-                .post(body)
-                .build()
+            val request = buildSyncRequest(body)
 
             client.newCall(request).execute().use { response ->
                 val duration = System.currentTimeMillis() - start
@@ -102,10 +108,7 @@ object CloudRunDispatcher {
         try {
             val jsonPayload = """{"r":$r,"g":$g,"b":$b}"""
             val body = jsonPayload.toRequestBody(JSON)
-            val request = Request.Builder()
-                .url(SYNC_URL)
-                .post(body)
-                .build()
+            val request = buildSyncRequest(body)
 
             // Fully async — does not block any thread
             client.newCall(request).enqueue(object : Callback {

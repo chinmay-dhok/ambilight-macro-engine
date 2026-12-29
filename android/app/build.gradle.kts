@@ -1,6 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun readConfig(key: String, fallback: String = ""): String {
+    val raw = (localProps.getProperty(key) ?: System.getenv(key) ?: fallback)
+    return raw.replace("\\", "\\\\").replace("\"", "\\\"")
 }
 
 android {
@@ -13,6 +25,12 @@ android {
         targetSdk = 33 // Target 33 for Android 13/12 compatibility
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "AMBIENT_BASE_URL", "\"${readConfig("AMBIENT_BASE_URL", "https://your-ambient-macro-engine.a.run.app")}\"")
+        buildConfigField("String", "AMBIENT_API_TOKEN", "\"${readConfig("AMBIENT_API_TOKEN", "")}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
